@@ -13,11 +13,11 @@
 
 ## Visual Overview
 
-![TraceGate Compliance Studio — Release Gate, 5-Stage Lineage & Semantic Diff Inspector](./docs/screenshots/01-release-gate-studio.png)
+![TraceGate Compliance Studio — 5-Stage Evidence Lineage, SHA-256 Drift & Inline Token Diff](./docs/screenshots/01-studio-dark-drift.png)
 
-| Fault Lab & Cloud Seeding | Certified `ALLOW` Baseline | Atlassian MCP (`rovo:mcp`) & `SKILL.md` |
+| Certified `ALLOW` (Light Paper Mode) | Atlassian MCP (`rovo:mcp`) & Rovo Auditor | Printable Compliance Certificate |
 | :---: | :---: | :---: |
-| ![Fault Lab Drawer](./docs/screenshots/02-fault-lab-drawer.png) | ![Certified Allow State](./docs/screenshots/03-certified-allow.png) | ![MCP Explorer & Agent Skill](./docs/screenshots/04-atlassian-mcp-explorer.png) |
+| ![Certified Allow State](./docs/screenshots/02-studio-certified-light.png) | ![MCP Explorer & Rovo Agent](./docs/screenshots/05-mcp-explorer.png) | ![Regulatory Compliance Certificate](./docs/screenshots/06-compliance-certificate.png) |
 
 ---
 
@@ -68,12 +68,12 @@ flowchart LR
 
 ## Project Structure
 
-- `src/core/` — Pure TypeScript deterministic engine (normalizer, SHA-256, graph BFS, policy predicates, audit ledger, two-phase commit, MedTech CardioPulse v2.4 demo dataset)
-- `src/backend/` — Forge resolver, `@forge/sql` + `@forge/api` storage persistence, Jira REST v3 & optional Confluence REST v2 adapters, `rovo:mcp` / `rovo:agent` action handlers, workflow validator, and event triggers
-- `static/ui/` — React 19 + Vite Custom UI Command Center (`jira:globalPage`) and Issue Panel (`jira:issuePanel`) with standalone browser preview fallback
-- `skills/tracegate-mcp/SKILL.md` — Open-source agent skill for Claude Code, Cursor, and Codex
-- `tests/` — Vitest unit and integration suite covering SHA-256 normalization, BFS blast radius, cycles, SoD, two-phase commit aborts, and ledger tamper detection
-- `manifest.yml` — Forge app manifest (`nodejs22.x`, `jira` required + `confluence` optional, `sql`, `rovo:mcp`, `rovo:agent`, `jira:workflowValidator`, `trigger`)
+- `src/core/` — Pure TypeScript deterministic engine (key-aligned + LCS semantic normalizer, RFC 6234 SHA-256, graph BFS & status reconciliation, 5 policy predicates, hash-chained audit ledger, two-phase commit, Markdown & printable HTML certificate generator, and 3 regulated industry baselines)
+- `src/backend/` — Forge resolver with strict boundary validation, `@forge/sql` (batched + O(1) incremental ledger append) & `@forge/kvs` persistence, Jira REST v3 & Confluence REST v2 adapters, `rovo:mcp` / `rovo:agent` action handlers, workflow validator, and Confluence/Jira event triggers
+- `static/ui/` — React 19 + Vite Custom UI Compliance Studio (`jira:globalPage`), Jira Issue Panel (`jira:issuePanel`), Confluence Content Byline (`confluence:contentBylineItem`), `Ctrl+K` Command Palette, and Compliance Certificate Modal with 0-login browser preview fallback
+- `skills/tracegate-mcp/SKILL.md` — Open-source agent skill (`rovo:skill`) for Claude Code, Cursor, Codex, and Rovo Studio
+- `tests/` — 21 automated Vitest unit & security tests covering SHA-256 normalization, key-aligned diffs, BFS blast radius, cycles, SoD, two-phase commit aborts, OWASP LLM06 fingerprint enforcement, ledger tamper detection, and Markdown/HTML injection escaping
+- `manifest.yml` — Forge app manifest (`nodejs22.x`, *Runs on Atlassian* zero external egress: `jira:globalPage`, `jira:issuePanel`, `confluence:contentBylineItem`, `jira:workflowValidator`, `rovo:mcp`, `rovo:skill`, `rovo:agent`, 4 `action`s, 2 `trigger`s, and `sql`)
 
 ---
 
@@ -107,10 +107,15 @@ npm run build
 
 ## Judge Testing Guide (Zero Friction)
 
-1. Open **Apps -> TraceGate** in Jira (or any Jira issue to see the **TraceGate Evidence Gate** panel).
-2. Open **Fault Lab** (top right) -> **Seed Workspace** to populate `[TraceGate Demo]` issues in your selected Jira project (and optionally a Confluence SOP page), starting with a real silent drift (`Max Single Bolus Limit: 10U -> 15U`).
-3. Click **Fault Lab -> Test Self-Approval** to observe **Segregation of Duties** blocking self-certification, or open **MCP & Agents** to test `evaluate-release-gate` and `commit-governed-release` live.
-4. Click **Co-Sign as Lead QA** in the top bar to record an independent QA certification (`100% ALLOW`), then click **Commit Release** to perform the Two-Phase Commit Jira transition and seal the **Audit Ledger**.
+- **Forge App ID**: `22b1d3e6-dd70-464e-9fad-f148139c4479` (`ari:cloud:ecosystem::app/22b1d3e6-dd70-464e-9fad-f148139c4479`)
+- **0-Login Interactive Preview**: [https://weoxx62.github.io/TraceGate-Codegeist2026/](https://weoxx62.github.io/TraceGate-Codegeist2026/)
+- **Full Submission Guide & Signed Installation Link**: [docs/DEVPOST_SUBMISSION.md](./docs/DEVPOST_SUBMISSION.md)
+
+1. Install **TraceGate** on your Jira + Confluence site and open **Apps -> TraceGate** in Jira.
+2. Explore the 3 regulated baselines in the left rail (**MedTech IEC 62304**, **FinTech EU DORA**, **Automotive ISO 26262**), hover nodes to isolate causal paths, click any failing control row to inspect full remediation steps, and test **Format-Only Test** in the right inspector (`0` false positives).
+3. Open **Fault Lab** (top right) -> **Seed Workspace** to create real linked `[TraceGate Demo]` issues in your selected Jira project (and a live Confluence SOP page), then inspect the native **TraceGate Evidence Gate** (`jira:issuePanel`), **TraceGate Spec Status** (`confluence:contentBylineItem`), and **TraceGate Compliance Auditor** in **Rovo Chat**.
+4. Open **MCP & Agents** to invoke `evaluate-release-gate`, `inspect-evidence-diff`, `commit-governed-release`, and `test-unverified-commit` (`OWASP LLM06` Two-Phase Commit rejection).
+5. Click **Co-Sign as Lead QA** in the top bar (`100% ALLOW`), click **Commit Release** to perform the Two-Phase Commit Jira transition, and open **View Certificate** or **Audit Ledger** to verify the SHA-256 hash chain and export `.md` / printable `.html` compliance reports.
 
 ---
 

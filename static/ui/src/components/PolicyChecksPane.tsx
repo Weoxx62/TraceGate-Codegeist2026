@@ -67,9 +67,13 @@ export const PolicyChecksPane: React.FC<PolicyChecksPaneProps> = ({
         <div>
           <span className="tg-card-title">Required controls</span>
           <span className="tg-card-sub" style={{ marginLeft: 8 }}>
-            {evaluation.blockers.length === 0
+            {evaluation.blockers.length === 0 && evaluation.warnings.length === 0
               ? 'All 5 checks passing'
-              : `${evaluation.blockers.length} blocking check${evaluation.blockers.length === 1 ? '' : 's'} · click a row to expand`}
+              : `${evaluation.blockers.length} blocker${evaluation.blockers.length === 1 ? '' : 's'}${
+                  evaluation.warnings.length > 0
+                    ? ` · ${evaluation.warnings.length} warning${evaluation.warnings.length === 1 ? '' : 's'}`
+                    : ''
+                } · click a row to expand`}
           </span>
         </div>
 
@@ -88,6 +92,8 @@ export const PolicyChecksPane: React.FC<PolicyChecksPaneProps> = ({
       <div>
         {CONTROLS.map((ctrl) => {
           const matches = allFindings.filter((f) => f.code === ctrl.code);
+          const blockerCount = matches.filter((f) => f.severity === 'BLOCKER').length;
+          const warningOnly = matches.length > 0 && blockerCount === 0;
           const passed = matches.length === 0;
           const expanded = !passed && expandedCode === ctrl.code;
           const uniqueNodes = Array.from(
@@ -120,7 +126,11 @@ export const PolicyChecksPane: React.FC<PolicyChecksPaneProps> = ({
                 <div className="tg-check-left">
                   <span
                     style={{
-                      color: passed ? 'var(--emerald)' : 'var(--coral)',
+                      color: passed
+                        ? 'var(--emerald)'
+                        : warningOnly
+                          ? 'var(--amber)'
+                          : 'var(--coral)',
                       display: 'inline-flex',
                       flexShrink: 0,
                     }}
@@ -149,11 +159,19 @@ export const PolicyChecksPane: React.FC<PolicyChecksPaneProps> = ({
                     </button>
                   ))}
                   <span
-                    className={`tg-pill ${passed ? 'tg-pill-emerald' : 'tg-pill-coral'}`}
+                    className={`tg-pill ${
+                      passed
+                        ? 'tg-pill-emerald'
+                        : warningOnly
+                          ? 'tg-pill-amber'
+                          : 'tg-pill-coral'
+                    }`}
                   >
                     {passed
                       ? 'Pass'
-                      : `${matches.length} issue${matches.length === 1 ? '' : 's'} ${expanded ? '▾' : '▸'}`}
+                      : warningOnly
+                        ? `${matches.length} warning${matches.length === 1 ? '' : 's'} ${expanded ? '▾' : '▸'}`
+                        : `${matches.length} issue${matches.length === 1 ? '' : 's'} ${expanded ? '▾' : '▸'}`}
                   </span>
                 </div>
               </div>
