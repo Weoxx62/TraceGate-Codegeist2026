@@ -38,6 +38,7 @@ export interface ForgeViewContext {
   moduleKey: string;
   isForgeRuntime: boolean;
   issueKey?: string;
+  siteUrl?: string;
 }
 
 const STANDALONE_ACTOR = 'Dr. Elena Rostova (Systems Eng)';
@@ -123,12 +124,23 @@ export async function detectForgeContext(): Promise<ForgeViewContext> {
       new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error('Forge bridge timeout')), 1500),
       ),
-    ])) as { moduleKey?: string; extension?: { issue?: { key?: string } } };
+    ])) as {
+      moduleKey?: string;
+      siteUrl?: string;
+      extension?: { issue?: { key?: string } };
+    };
+
+    const safeSiteUrl =
+      typeof ctx.siteUrl === 'string' &&
+      /^https:\/\/[a-zA-Z0-9.-]+\.atlassian\.net$/i.test(ctx.siteUrl.replace(/\/$/, ''))
+        ? ctx.siteUrl.replace(/\/$/, '')
+        : undefined;
 
     cachedContext = {
       moduleKey: ctx.moduleKey ?? 'tracegate-command-center',
       isForgeRuntime: true,
       issueKey: ctx.extension?.issue?.key,
+      siteUrl: safeSiteUrl,
     };
     return cachedContext;
   } catch {

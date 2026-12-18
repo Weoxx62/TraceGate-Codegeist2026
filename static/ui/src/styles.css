@@ -970,15 +970,15 @@ textarea:focus-visible,
 
 /* Issue Panel & Confluence Byline Views */
 .tg-issue-shell {
-  max-width: 560px;
-  margin: 24px auto;
-  padding: 0 14px;
+  max-width: 680px;
+  margin: 6px auto;
+  padding: 0 8px;
 }
 
 .tg-byline-shell {
   max-width: 480px;
-  margin: 20px auto;
-  padding: 0 14px;
+  margin: 6px auto;
+  padding: 0 8px;
 }
 
 /* Inline Token Diff Highlighting */

@@ -213,6 +213,25 @@ export const App: React.FC = () => {
   );
   const selectedNode = snapshot.nodes[selectedNodeIndex] ?? snapshot.nodes[0];
 
+  const activeSiteBaseUrl =
+    viewContext.siteUrl ?? bundle.environment?.siteBaseUrl ?? null;
+  const resolvedSelectedNodeUrl = (() => {
+    if (selectedNode.url) return selectedNode.url;
+    if (!activeSiteBaseUrl) return null;
+    const seededKey = snapshot.seededJiraIssueKeys[selectedNode.id];
+    if (seededKey) {
+      return `${activeSiteBaseUrl}/browse/${encodeURIComponent(seededKey)}`;
+    }
+    if (
+      selectedNode.id === 'SPEC-BOLUS' &&
+      snapshot.seededConfluencePageId &&
+      snapshot.confluenceSpaceKey
+    ) {
+      return `${activeSiteBaseUrl}/wiki/spaces/${encodeURIComponent(snapshot.confluenceSpaceKey)}/pages/${encodeURIComponent(snapshot.seededConfluencePageId)}`;
+    }
+    return null;
+  })();
+
   const handleStepNode = (delta: -1 | 1) => {
     if (snapshot.nodes.length === 0) return;
     const nextIdx =
@@ -863,6 +882,7 @@ export const App: React.FC = () => {
               clauseDiffs={evaluation.clauseDiffs}
               draftContent={draftNodeContent}
               busy={busy}
+              resolvedAtlassianUrl={resolvedSelectedNodeUrl}
               nodeIndex={selectedNodeIndex}
               totalNodes={snapshot.nodes.length}
               onStepNode={handleStepNode}

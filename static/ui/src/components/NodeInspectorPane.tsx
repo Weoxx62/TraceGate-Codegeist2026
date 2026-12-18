@@ -11,6 +11,7 @@ interface NodeInspectorPaneProps {
   clauseDiffs: ClauseDiff[];
   draftContent: string;
   busy: boolean;
+  resolvedAtlassianUrl?: string | null;
   nodeIndex?: number;
   totalNodes?: number;
   onStepNode?: (delta: -1 | 1) => void;
@@ -24,6 +25,7 @@ export const NodeInspectorPane: React.FC<NodeInspectorPaneProps> = ({
   clauseDiffs,
   draftContent,
   busy,
+  resolvedAtlassianUrl,
   nodeIndex,
   totalNodes,
   onStepNode,
@@ -42,9 +44,10 @@ export const NodeInspectorPane: React.FC<NodeInspectorPaneProps> = ({
         ? 'tg-pill-amber'
         : 'tg-pill-emerald';
 
+  const candidateUrl = resolvedAtlassianUrl ?? node.url;
   const safeAtlassianUrl =
-    node.url && /^https:\/\/[a-zA-Z0-9.-]+\.atlassian\.net\//i.test(node.url)
-      ? node.url
+    candidateUrl && /^https:\/\/[a-zA-Z0-9.-]+\.atlassian\.net\//i.test(candidateUrl)
+      ? candidateUrl
       : null;
 
   const handleCopyHash = async () => {

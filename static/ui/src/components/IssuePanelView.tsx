@@ -56,9 +56,50 @@ export const IssuePanelView: React.FC<{
           </span>
         </div>
 
-        <div style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div style={{ fontSize: 12, color: 'var(--ink-secondary)' }}>
-            {evaluation.driftedRootIds.length} drifted spec · {evaluation.blastRadius.length} impacted artifacts · {evaluation.fmeaExposureTotal} RPN exposure
+        <div style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 9 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <div style={{ fontSize: 12, color: 'var(--ink-secondary)' }}>
+              {evaluation.driftedRootIds.length} drifted spec · {evaluation.blastRadius.length} impacted · {evaluation.fmeaExposureTotal} RPN
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              <button
+                type="button"
+                className="tg-btn tg-btn-sm"
+                disabled={busy}
+                onClick={onRefresh}
+              >
+                <RefreshIcon size={12} />
+                Sync
+              </button>
+              {!isAllow && (
+                <>
+                  <button
+                    type="button"
+                    className="tg-btn tg-btn-sm tg-btn-coral"
+                    disabled={busy}
+                    onClick={onSelfSign}
+                  >
+                    Self-Sign Test
+                  </button>
+                  <button
+                    type="button"
+                    className="tg-btn tg-btn-sm tg-btn-primary"
+                    disabled={busy}
+                    onClick={onIndependentQaSign}
+                  >
+                    Co-Sign QA
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                className={`tg-btn tg-btn-sm ${isAllow && !isReleased ? 'tg-btn-emerald' : ''}`}
+                disabled={busy || isReleased}
+                onClick={onCommit}
+              >
+                {isReleased ? 'Committed' : 'Commit'}
+              </button>
+            </div>
           </div>
 
           {evaluation.clauseDiffs.length > 0 && (
@@ -104,19 +145,19 @@ export const IssuePanelView: React.FC<{
               <span>All 5 deterministic compliance controls verified.</span>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              {evaluation.blockers.slice(0, 3).map((b, i) => (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+              {evaluation.blockers.slice(0, 2).map((b, i) => (
                 <div
                   key={`${b.code}-${i}`}
                   style={{
                     display: 'flex',
                     alignItems: 'flex-start',
                     gap: 8,
-                    padding: '8px 10px',
+                    padding: '6px 9px',
                     borderRadius: 6,
                     border: '1px solid var(--border)',
                     background: 'var(--bg-canvas)',
-                    fontSize: 12,
+                    fontSize: 11.5,
                   }}
                 >
                   <span style={{ color: 'var(--coral)', marginTop: 2 }}>
@@ -132,46 +173,6 @@ export const IssuePanelView: React.FC<{
               ))}
             </div>
           )}
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, paddingTop: 2 }}>
-            <button
-              type="button"
-              className="tg-btn tg-btn-sm"
-              disabled={busy}
-              onClick={onRefresh}
-            >
-              <RefreshIcon size={12} />
-              Sync
-            </button>
-            {!isAllow && (
-              <>
-                <button
-                  type="button"
-                  className="tg-btn tg-btn-sm tg-btn-coral"
-                  disabled={busy}
-                  onClick={onSelfSign}
-                >
-                  Test Self-Approval
-                </button>
-                <button
-                  type="button"
-                  className="tg-btn tg-btn-sm tg-btn-primary"
-                  disabled={busy}
-                  onClick={onIndependentQaSign}
-                >
-                  Co-Sign as Lead QA
-                </button>
-              </>
-            )}
-            <button
-              type="button"
-              className={`tg-btn tg-btn-sm ${isAllow && !isReleased ? 'tg-btn-emerald' : ''}`}
-              disabled={busy || isReleased}
-              onClick={onCommit}
-            >
-              {isReleased ? 'Committed' : 'Commit Release'}
-            </button>
-          </div>
         </div>
       </section>
     </div>
