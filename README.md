@@ -1,6 +1,7 @@
 # TraceGate
 
 [![TraceGate CI](https://github.com/Weoxx62/TraceGate-Codegeist2026/actions/workflows/ci.yml/badge.svg)](https://github.com/Weoxx62/TraceGate-Codegeist2026/actions/workflows/ci.yml)
+[![Demo Video](https://img.shields.io/badge/YouTube-4m06s%20Demo%20Video-FF0000.svg)](https://youtu.be/383gfzz_ExE)
 [![Live Studio Demo](https://img.shields.io/badge/Live%20Demo-0--Login%20Interactive-10B981.svg)](https://weoxx62.github.io/TraceGate-Codegeist2026/)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
 [![Runs on Atlassian](https://img.shields.io/badge/Atlassian%20Forge-Runs%20on%20Atlassian-0052CC.svg)](https://developer.atlassian.com/platform/forge/)
@@ -72,7 +73,7 @@ flowchart LR
 - `src/backend/` — Forge resolver with strict boundary validation, `@forge/sql` (batched + O(1) incremental ledger append) & `@forge/kvs` persistence, Jira REST v3 & Confluence REST v2 adapters, `rovo:mcp` / `rovo:agent` action handlers, workflow validator, and Confluence/Jira event triggers
 - `static/ui/` — React 19 + Vite Custom UI Compliance Studio (`jira:globalPage`), Jira Issue Panel (`jira:issuePanel`), Confluence Content Byline (`confluence:contentBylineItem`), `Ctrl+K` Command Palette, and Compliance Certificate Modal with 0-login browser preview fallback
 - `skills/tracegate-mcp/SKILL.md` — Open-source agent skill (`rovo:skill`) for Claude Code, Cursor, Codex, and Rovo Studio
-- `tests/` — 21 automated Vitest unit & security tests covering SHA-256 normalization, key-aligned diffs, BFS blast radius, cycles, SoD, two-phase commit aborts, OWASP LLM06 fingerprint enforcement, ledger tamper detection, and Markdown/HTML injection escaping
+- `tests/` — 22 automated Vitest unit & security tests covering SHA-256 normalization, key-aligned diffs, BFS blast radius, cycles, SoD, post-commit release governance, two-phase commit aborts, OWASP LLM06 fingerprint enforcement, ledger tamper detection, and Markdown/HTML injection escaping
 - `manifest.yml` — Forge app manifest (`nodejs22.x`, *Runs on Atlassian* zero external egress: `jira:globalPage`, `jira:issuePanel`, `confluence:contentBylineItem`, `jira:workflowValidator`, `rovo:mcp`, `rovo:skill`, `rovo:agent`, 4 `action`s, 2 `trigger`s, and `sql`)
 
 ---

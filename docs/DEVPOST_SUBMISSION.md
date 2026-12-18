@@ -11,6 +11,7 @@
 - **Built With (`16` tags)**:
   `atlassian-forge`, `jira`, `confluence`, `rovo`, `rovo-mcp`, `forge-sql`, `forge-kvs`, `custom-ui`, `typescript`, `react`, `vite`, `vitest`, `sha-256`, `iec-62304`, `dora`, `iso-26262`
 - **Project Links**:
+  - **Public YouTube Demo Video (4:06, 1080p, English CC)**: `https://youtu.be/383gfzz_ExE`
   - **Live 0-Login Interactive Studio (GitHub Pages)**: `https://weoxx62.github.io/TraceGate-Codegeist2026/`
   - **Public Source Code (`Apache-2.0`)**: `https://github.com/Weoxx62/TraceGate-Codegeist2026`
   - **Judge Forge Installation Link (Jira + Confluence)**:
