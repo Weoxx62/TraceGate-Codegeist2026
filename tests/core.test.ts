@@ -364,4 +364,22 @@ describe('TraceGate Core Engine', () => {
     expect(test401?.status).toBe('SUSPECT');
     expect(rel240?.status).toBe('BLOCKED');
   });
+
+  it('keeps verdict ALLOW (100%) after RELEASE_MGR commits RELEASE_GATE without false SoD blocker', () => {
+    const clean = buildIndustryDemoSnapshot('MEDTECH_IEC62304', 'CERTIFIED');
+    const releasedNodes = clean.nodes.map((n) =>
+      n.id === 'REL-240'
+        ? { ...n, status: 'RELEASED' as const, approvedBy: DEMO_USERS.RELEASE_MGR }
+        : n,
+    );
+    const postCommitEval = evaluateReleasePolicy(
+      releasedNodes,
+      clean.edges,
+      clean.releaseNodeId,
+      DEMO_USERS.RELEASE_MGR,
+    );
+    expect(postCommitEval.verdict).toBe('ALLOW');
+    expect(postCommitEval.confidenceScore).toBe(100);
+    expect(postCommitEval.blockers).toHaveLength(0);
+  });
 });

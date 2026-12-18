@@ -202,7 +202,11 @@ export function evaluateReleasePolicy(
   // 6. Segregation of Duties (SoD)
   if (policy.requireSegregationOfDuties) {
     for (const node of nodes) {
-      if (node.approvedBy && node.approvedBy === node.lastModifiedBy) {
+      if (
+        node.nodeType !== 'RELEASE_GATE' &&
+        node.approvedBy &&
+        node.approvedBy === node.lastModifiedBy
+      ) {
         blockers.push({
           code: 'SEGREGATION_OF_DUTIES',
           severity: 'BLOCKER',
